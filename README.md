@@ -1,37 +1,66 @@
-<p align="center">
-  <img src="https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel">
-  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS">
-  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite">
-</p>
-
 # CapitalFarm
 
-**Kalkulator Modal & Keuntungan Usaha Agribisnis**
+**Kalkulator modal dan keuntungan usaha agribisnis**
 
-CapitalFarm adalah platform kalkulasi modal dan keuntungan untuk petani dan peternak di Indonesia. Tersedia 3 sektor utama:
+CapitalFarm membantu petani dan peternak di Indonesia memperkirakan modal, biaya, dan keuntungan sebelum memulai usaha.
 
-- **Perikanan** — Budidaya ikan lele: hitung modal bibit, pakan, kolam, estimasi panen
-- **Perkebunan** — Hitung modal lahan, bibit, perawatan, estimasi hasil panen
-- **Peternakan** — Hitung modal ternak, pakan, kandang, estimasi keuntungan
+| Sektor | Status |
+|---|---|
+| Perikanan (budidaya lele) | Tersedia |
+| Perkebunan | Segera hadir |
+| Peternakan | Segera hadir |
 
-Dibangun dengan Laravel 12, Blade, Tailwind CSS v4, dan Vite. Mobile-first, dark mode, dan gratis selamanya.
-
-## Fitur
-
-- **Gratis** — Semua fitur tanpa biaya tersembunyi
-- **Akurat** — Kalkulasi berdasarkan harga pasar dan standar biaya operasional Indonesia
-- **Mudah** — UI intuitif, tanpa perlu paham akuntansi
-- **Mobile-first** — Responsive, nyaman di HP
-- **Dark mode** — Toggle light/dark, auto-detect preferensi sistem
-
-## Tech Stack
+## Teknologi
 
 | Lapisan | Teknologi |
 |---|---|
-| Backend | Laravel 12 (PHP) |
-| Frontend | Blade + Tailwind CSS v4 |
-| Build Tool | Vite + @tailwindcss/vite |
-| Font | Instrument Sans (Bunny Fonts CDN) |
+| Backend | [Laravel for Rust](https://github.com/laravel/rust) 0.4 (beta) |
+| Frontend | React 19, TypeScript, Inertia 3, Tailwind CSS 4 |
+| Build | Cargo dan Vite Plus |
+
+Aplikasi ini tidak memakai database. Data formulir dihitung di server lalu langsung ditampilkan, tanpa disimpan.
+
+> Laravel for Rust masih beta. API-nya bisa berubah sebelum versi 1.0.
+
+## Menjalankan di komputer sendiri
+
+Butuh Rust 1.99 atau lebih baru (`rustup update`) dan Node.js 22.18+ atau 24.11+.
+
+```shell
+cp .env.example .env
+npm install
+cargo run -- key:generate
+npm run dev
+```
+
+Buka <http://127.0.0.1:8000>. Kompilasi pertama butuh beberapa menit.
+
+## Memeriksa kode
+
+```shell
+cargo test
+cargo clippy --all-targets
+npm run check
+```
+
+## Produksi
+
+```shell
+npm run build
+cargo build --release
+```
+
+Jalankan `target/release/capital-farm` dari folder yang berisi `public/`, `resources/views/`, dan `storage/`. Set `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY`, dan `APP_URL`. Di dalam container, set juga `SERVER_HOST=0.0.0.0`.
+
+Hasil build adalah program yang berjalan terus, jadi butuh VPS, container, atau Laravel Cloud, bukan shared hosting PHP.
+
+## Susunan kode
+
+- `src/kalkulator/`: rumus perhitungan
+- `src/http/handlers/`: halaman dan validasi formulir
+- `src/routes/web.rs`: daftar rute
+- `resources/js/pages/`: halaman React
+- `tests/`: test
 
 ## Lisensi
 
